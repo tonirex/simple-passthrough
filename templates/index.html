@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Image Upload and Base64 Sender</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .container { max-width: 500px; margin: auto; }
+        .feedback { margin-top: 20px; padding: 10px; border-radius: 5px; }
+        .success { background: #e0ffe0; color: #006600; }
+        .error { background: #ffe0e0; color: #990000; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Upload Image and Send as Base64</h2>
+    <form method="post" action="/upload" enctype="multipart/form-data">
+        <div>
+            <label for="image">Select image:</label><br>
+            <input type="file" id="image" name="image" accept="image/*" required>
+        </div>
+        <div style="margin-top: 10px;">
+            <label for="endpoint">Endpoint URL:</label><br>
+            <input type="url" id="endpoint" name="endpoint" placeholder="https://example.com/api" required style="width:100%">
+        </div>
+        <div style="margin-top: 20px;">
+            <button type="submit">Send Image</button>
+        </div>
+    </form>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="feedback {{ category }}">{{ message|safe }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+</div>
+</body>
+</html>
