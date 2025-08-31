@@ -1,3 +1,23 @@
+# Session Flow Diagram
+
+Below is a Mermaid diagram illustrating the session flow between the user, the demo app, Azure API Management (APIM), and the Google Vision API endpoint:
+
+```mermaid
+sequenceDiagram
+  participant User
+  participant WebApp as Demo Web App
+  participant APIM as Azure API Management
+  participant GoogleVision as Google Vision API
+
+  User->>WebApp: Upload image & specify APIM endpoint
+  WebApp->>APIM: POST /vision (base64 image in JSON)
+  APIM->>APIM: Inject Bearer token (from service account)
+  APIM->>GoogleVision: Forward request with Bearer token
+  GoogleVision-->>APIM: Response (text detection result)
+  APIM-->>WebApp: Response (from Google Vision)
+  WebApp-->>User: Show result/feedback
+```
+
 # Simple Image Upload and Base64 Sender Web App
 
 ## Overview
